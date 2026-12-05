@@ -2,6 +2,11 @@
 
 A beginner-friendly **Automation Anywhere Community Edition (Automation 360)** bot built on **macOS** that automatically scrapes book titles and prices from [Books to Scrape](https://toscrape.com) and saves them into a CSV spreadsheet on your Desktop.
 
+## Bot Workflow Preview
+
+![BookPriceScraper Workflow](img/BookScraperBot.png)
+
+
 ---
 
 ## What This Bot Does
