@@ -1,6 +1,6 @@
 # BookPriceScraper Bot
 
-A beginner-friendly **Automation Anywhere Community Edition (Automation 360)** bot built on **macOS** that automatically scrapes book titles and prices from [Books to Scrape](https://toscrape.com) and saves them into a CSV spreadsheet on your Desktop.
+A beginner-friendly **Automation Anywhere Community Edition (Automation 360)** bot that automatically scrapes book titles and prices from [Books to Scrape](https://toscrape.com) and saves them into a CSV spreadsheet on your Desktop.
 
 ## Bot Workflow Preview
 
@@ -12,15 +12,15 @@ A beginner-friendly **Automation Anywhere Community Edition (Automation 360)** b
 ## What This Bot Does
 1. Opens `https://toscrape.com` in Google Chrome.
 2. Loops through all **20 books** displayed on the first page.
-3. Captures each book's **full title** and **price** using macOS Accessibility properties.
+3. Captures each book's **full title** and **price**.
 4. Stores each book into a structured data table (`tBookData`).
 5. Exports the final table to `/Users/<YOUR_USERNAME>/Desktop/books.csv`.
 
 ---
 
 ## Prerequisites
-* **Platform:** macOS with **Automation Anywhere Bot Agent** installed and connected to Control Room.
-* **macOS Permissions:** **Accessibility** and **Screen & System Audio Recording** enabled for both Google Chrome and Automation Anywhere Bot Agent (*System Settings → Privacy & Security*).
+* **Platform:** laptop with **Automation Anywhere Bot Agent** installed and connected to Control Room.
+**Accessibility** and **Screen & System Audio Recording** enabled for both Google Chrome and Automation Anywhere Bot Agent (*System Settings → Privacy & Security*).
 * **Browser:** Google Chrome with the **Automation 360** extension enabled.
 
 ---
@@ -44,11 +44,11 @@ A beginner-friendly **Automation Anywhere Community Edition (Automation 360)** b
 2. **Loop (`20 times`)**
    * Repeats 20 times and saves the current loop index into `nCounter`.
 3. **Recorder: Capture (Book Title)**
-   * Targets the `Currently active` application window using macOS Accessibility.
+   * Targets the `Currently active` application window.
    * **Property captured:** `AXHelp` (retrieves the full, untruncated book title) → saved to `sTitle`.
    * **Dynamic XPath:** `//AXList/AXGroup[$nCounter.Number:toString$]/AXGroup/AXHeading/AXLink`
 4. **Recorder: Capture (Book Price)**
-   * Targets the `Currently active` application window using macOS Accessibility.
+   * Targets the `Currently active` application window.
    * **Property captured:** `AXValue` (retrieves the price string) → saved to `sPrice`.
    * **Dynamic XPath:** `//AXList/AXGroup[$nCounter.Number:toString$]/AXGroup/AXGroup/AXStaticText[1]`
 5. **Message box** *(Optional Debugging Step)*
@@ -65,7 +65,7 @@ A beginner-friendly **Automation Anywhere Community Edition (Automation 360)** b
 ---
 
 ## How to Run
-1. Update the output path in **Step 9 (`Data Table: Write to file`)** with your macOS username (find yours by running `whoami` in Terminal).
+1. Update the output path in **Step 9 (`Data Table: Write to file`)** with your username (find yours by running `whoami` in Terminal).
 2. Make sure no other windows cover Google Chrome once the bot starts.
 3. Open `BookPriceScraper` in Automation Anywhere Control Room, click **Save**, and click **Run**.
 4. Wait for the bot to finish, then open **`books.csv`** on your Desktop (using Apple Numbers, Excel, or any text editor) to view the results.
